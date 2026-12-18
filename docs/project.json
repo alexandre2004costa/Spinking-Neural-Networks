@@ -1,0 +1,43 @@
+{
+  "title": "Spiking Neural Networks for Control",
+  "tagline": "Evolving spiking neural networks with NEAT to solve classic control tasks, compared with regular neural networks.",
+  "year": 2025,
+  "context": "University capstone project (FEUP – Bachelor's)",
+  "team": [{ "name": "Alexandre Costa", "role": "Solo: research, implementation, experiments, report" }],
+  "myRole": "Solo project: designed and implemented the rate-coded Izhikevich spiking network and its evolved spike encoding, built the SNN and ANN experiments for five control tasks, ran the 30-run statistical comparison and wrote the report.",
+  "tags": ["machine-learning", "neuroevolution", "spiking-neural-networks", "reinforcement-learning", "python", "research"],
+  "tech": ["Python", "neat-python", "Gymnasium", "Box2D", "pygame", "NumPy"],
+  "highlights": [
+    "Rate-coded spiking network of Izhikevich neurons built on top of neat-python, with spike-count outputs",
+    "Custom NEAT genome that also evolves the spike-encoding parameters (simulation steps, input scaling, offset, background current)",
+    "Five control tasks: CartPole (own physics, discrete and continuous), MountainCar, Pendulum, LunarLander",
+    "Statistical comparison with NEAT feed-forward networks over 30 independent runs per configuration",
+    "The SNN matched the ANN on CartPole and MountainCar and beat it on Pendulum (57% vs 33% success, in about half the generations)"
+  ],
+  "media": {
+    "hero": "media/hero.gif",
+    "thumbnail": "media/thumbnail.png",
+    "screenshots": [
+      "media/screenshots/01-cartpole.png",
+      "media/screenshots/02-cartpole-continuous.png",
+      "media/screenshots/03-mountain-car.png",
+      "media/screenshots/04-pendulum.png",
+      "media/screenshots/05-lunar-lander.png",
+      "media/diagrams/results-snn-vs-ann.png",
+      "media/diagrams/snn-pipeline.png"
+    ],
+    "clips": [
+      "media/clips/cartpole.mp4",
+      "media/clips/cartpole-continuous.mp4",
+      "media/clips/mountain-car.mp4",
+      "media/clips/pendulum.mp4",
+      "media/clips/lunar-lander.mp4"
+    ]
+  },
+  "links": {
+    "repo": "https://github.com/alexandre2004costa/Spinking-Neural-Networks",
+    "video": "",
+    "demo": "",
+    "report": "docs/report.pdf"
+  }
+}

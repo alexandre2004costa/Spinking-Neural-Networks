@@ -1,0 +1,5 @@
+# Tested with Python 3.12 (pygame has no wheels for very new Python versions yet)
+neat-python==0.92  # version used in 2025; 2.0 rejects these config files
+gymnasium[box2d]
+pygame
+numpy

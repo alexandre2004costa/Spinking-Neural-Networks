@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="430" viewBox="0 0 1100 430" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#555"/>
+    </marker>
+    <style>
+      .box{fill:#fff;stroke:#bdbdbd;stroke-width:1.5}
+      .hl{fill:#fff4ec;stroke:#f47230;stroke-width:2}
+      .env{fill:#eef5fd;stroke:#257de0;stroke-width:1.5}
+      .t{font-size:15px;font-weight:bold;fill:#191919}
+      .s{font-size:12.5px;fill:#555}
+      .m{font-family:Menlo, monospace;font-size:11.5px;fill:#555}
+      .ln{stroke:#555;stroke-width:1.6;fill:none}
+      .ev{fill:#fafafa;stroke:#bdbdbd;stroke-dasharray:5 4;stroke-width:1.5}
+    </style>
+  </defs>
+  <rect width="1100" height="430" fill="#ffffff"/>
+
+  <!-- Environment -->
+  <rect class="env" x="20" y="60" width="165" height="150" rx="10"/>
+  <text class="t" x="102" y="92" text-anchor="middle">Environment</text>
+  <text class="s" x="102" y="116" text-anchor="middle">CartPole · MountainCar</text>
+  <text class="s" x="102" y="134" text-anchor="middle">Pendulum · LunarLander</text>
+  <text class="m" x="102" y="164" text-anchor="middle">cartPole.py</text>
+  <text class="m" x="102" y="182" text-anchor="middle">gymnasium</text>
+
+  <!-- Encode -->
+  <rect class="box" x="230" y="60" width="185" height="150" rx="10"/>
+  <text class="t" x="322" y="92" text-anchor="middle">Spike encoding</text>
+  <text class="s" x="322" y="116" text-anchor="middle">normalize state to [0, 1]</text>
+  <text class="s" x="322" y="134" text-anchor="middle">each input v fires v·steps spikes</text>
+  <text class="s" x="322" y="152" text-anchor="middle">evenly spaced in the window</text>
+  <g stroke="#f47230" stroke-width="2">
+    <line x1="262" y1="188" x2="262" y2="176"/><line x1="290" y1="188" x2="290" y2="176"/>
+    <line x1="318" y1="188" x2="318" y2="176"/><line x1="346" y1="188" x2="346" y2="176"/>
+    <line x1="374" y1="188" x2="374" y2="176"/>
+  </g>
+  <line x1="250" y1="188" x2="395" y2="188" stroke="#bdbdbd"/>
+
+  <!-- Network -->
+  <rect class="hl" x="460" y="40" width="250" height="190" rx="10"/>
+  <text class="t" x="585" y="70" text-anchor="middle">RateIZNN</text>
+  <text class="s" x="585" y="92" text-anchor="middle">Izhikevich neurons (a, b, c, d, bias)</text>
+  <text class="s" x="585" y="110" text-anchor="middle">topology evolved by NEAT</text>
+  <!-- tiny network -->
+  <g fill="#fff" stroke="#f47230" stroke-width="2">
+    <line x1="520" y1="150" x2="585" y2="140" class="ln" stroke="#bbb"/>
+    <line x1="520" y1="150" x2="585" y2="190" class="ln" stroke="#bbb"/>
+    <line x1="520" y1="195" x2="585" y2="140" class="ln" stroke="#bbb"/>
+    <line x1="520" y1="195" x2="585" y2="190" class="ln" stroke="#bbb"/>
+    <line x1="585" y1="140" x2="650" y2="165" class="ln" stroke="#bbb"/>
+    <line x1="585" y1="190" x2="650" y2="165" class="ln" stroke="#bbb"/>
+    <circle cx="520" cy="150" r="9"/><circle cx="520" cy="195" r="9"/>
+    <circle cx="585" cy="140" r="9"/><circle cx="585" cy="190" r="9"/>
+    <circle cx="650" cy="165" r="9"/>
+  </g>
+  <text class="s" x="585" y="220" text-anchor="middle">run for N simulation steps per action</text>
+
+  <!-- Decode -->
+  <rect class="box" x="755" y="60" width="160" height="150" rx="10"/>
+  <text class="t" x="835" y="92" text-anchor="middle">Decoding</text>
+  <text class="s" x="835" y="116" text-anchor="middle">read output neurons</text>
+  <text class="m" x="835" y="146" text-anchor="middle">argmax: discrete</text>
+  <text class="m" x="835" y="166" text-anchor="middle">spikes &gt; 0: left/right</text>
+  <text class="m" x="835" y="186" text-anchor="middle">sigmoid(Σw·x): force</text>
+
+  <!-- Action -->
+  <rect class="box" x="960" y="95" width="120" height="80" rx="10"/>
+  <text class="t" x="1020" y="130" text-anchor="middle">Action</text>
+  <text class="s" x="1020" y="150" text-anchor="middle">env.step(a)</text>
+
+  <!-- arrows -->
+  <path class="ln" d="M185,135 H226" marker-end="url(#a)"/>
+  <path class="ln" d="M415,135 H456" marker-end="url(#a)"/>
+  <path class="ln" d="M710,135 H751" marker-end="url(#a)"/>
+  <path class="ln" d="M915,135 H956" marker-end="url(#a)"/>
+  <path class="ln" d="M1020,175 V250 H102 V214" marker-end="url(#a)"/>
+  <text class="s" x="330" y="244" text-anchor="middle">next state</text>
+
+  <!-- Evolution -->
+  <rect class="ev" x="230" y="290" width="685" height="120" rx="10"/>
+  <text class="t" x="572" y="318" text-anchor="middle">NEAT evolution (neat-python 0.92, CustomIZGenome)</text>
+  <text class="s" x="572" y="342" text-anchor="middle">Each genome = network topology + neuron parameters + its own encoding parameters:</text>
+  <text class="m" x="572" y="364" text-anchor="middle">simulation_steps · input_scaling · input_min · background (· sigma for continuous outputs)</text>
+  <text class="s" x="572" y="390" text-anchor="middle">Fitness = steps balanced or episode return, evaluated in parallel across all CPU cores</text>
+  <path class="ln" d="M585,290 V234" marker-end="url(#a)" stroke="#f47230"/>
+</svg>
